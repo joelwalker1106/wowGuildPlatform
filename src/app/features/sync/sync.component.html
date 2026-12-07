@@ -1,0 +1,38 @@
+<header class="page-head">
+  <div>
+    <p class="eyebrow">匯入</p>
+    <h1>同步紀錄</h1>
+  </div>
+  <span class="count">{{ runs().length }} 筆</span>
+</header>
+
+<p class="status" *ngIf="loading()">正在讀取同步紀錄…</p>
+<app-empty-state
+  *ngIf="error()"
+  title="讀取失敗"
+  message="無法從 FastAPI 取得同步紀錄。確認 API 已在本機 8000 埠啟動。">
+</app-empty-state>
+<app-empty-state
+  *ngIf="!loading() && !error() && runs().length === 0"
+  title="還沒有同步紀錄"
+  message="本機代理上傳第一份完整快照之後，每一次匯入的結果都會留在這裡。失敗的那次不會改動現有名冊。">
+</app-empty-state>
+
+<table *ngIf="!loading() && !error() && runs().length > 0">
+  <thead>
+    <tr>
+      <th>時間</th>
+      <th>狀態</th>
+      <th>人數</th>
+      <th>錯誤</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let run of runs()">
+      <td>{{ run.started_at | date: 'yyyy-MM-dd HH:mm' }}</td>
+      <td>{{ statusLabel(run.status) }}</td>
+      <td>{{ run.member_count ?? '—' }}</td>
+      <td>{{ run.error_message || '—' }}</td>
+    </tr>
+  </tbody>
+</table>

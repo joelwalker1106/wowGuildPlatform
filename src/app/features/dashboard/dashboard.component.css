@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.lede {
+  max-width: 640px;
+  color: var(--faint);
+  line-height: 1.7;
+}
+
+code {
+  color: var(--text);
+}

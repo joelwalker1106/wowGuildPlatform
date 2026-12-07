@@ -1,0 +1,42 @@
+<header class="page-head">
+  <div>
+    <p class="eyebrow">公會</p>
+    <h1>名冊</h1>
+  </div>
+  <span class="count">{{ members().length }} 人</span>
+</header>
+
+<p class="status" *ngIf="loading()">正在讀取名冊…</p>
+<app-empty-state
+  *ngIf="error()"
+  title="讀取失敗"
+  message="無法從 FastAPI 取得名冊。確認 API 已在本機 8000 埠啟動。">
+</app-empty-state>
+<app-empty-state
+  *ngIf="!loading() && !error() && members().length === 0"
+  title="尚未匯入名冊"
+  [message]="imported() ? '這次匯入沒有成員。' : '解析 GuildManager.lua 並寫入 PostgreSQL 之後，成員會列在這裡。'">
+</app-empty-state>
+
+<table *ngIf="!loading() && !error() && members().length > 0">
+  <thead>
+    <tr>
+      <th>角色</th>
+      <th>職業</th>
+      <th>等級</th>
+      <th>階級</th>
+      <th>線上</th>
+      <th>最後上線</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let member of members()">
+      <td>{{ member.game_character_name }}</td>
+      <td>{{ member.class_name || '—' }}</td>
+      <td>{{ member.level ?? '—' }}</td>
+      <td>{{ member.rank_name || '—' }}</td>
+      <td>{{ member.is_online ? '在線' : '離線' }}</td>
+      <td>{{ member.last_seen_at ? (member.last_seen_at | date: 'yyyy-MM-dd HH:mm') : '—' }}</td>
+    </tr>
+  </tbody>
+</table>

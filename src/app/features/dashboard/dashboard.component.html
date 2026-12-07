@@ -1,0 +1,32 @@
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Phase {{ overview()?.phase ?? 1 }}</p>
+    <h1>總覽</h1>
+  </div>
+</header>
+
+<p class="lede" *ngIf="loadError()">
+  後台沒有連上 FastAPI。請先在另一個終端機啟動 API，再重新整理這個頁面。
+</p>
+<p class="lede" *ngIf="!loadError()">
+  管理後台已接通 FastAPI。公會名冊會在 <code>GuildManager.lua</code> 解析並寫入本機 PostgreSQL 之後出現。
+</p>
+
+<div class="cards">
+  <article>
+    <small>API</small>
+    <b>{{ apiStatus() }}</b>
+  </article>
+  <article>
+    <small>資料庫</small>
+    <b>{{ databaseLabel() }}</b>
+  </article>
+  <article>
+    <small>同步方式</small>
+    <b>{{ syncLabel() }}</b>
+  </article>
+  <article>
+    <small>名冊</small>
+    <b>{{ rosterLabel() }}</b>
+  </article>
+</div>

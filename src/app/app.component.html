@@ -1,0 +1,18 @@
+<div class="shell">
+  <aside>
+    <p class="brand">公會管理後台</p>
+    <p class="brand-sub">WoW Forever · Phase 1</p>
+    <nav>
+      <a
+        *ngFor="let link of links"
+        [routerLink]="link.path"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        {{ link.label }}
+      </a>
+    </nav>
+  </aside>
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>
